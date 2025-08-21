@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+<title>Players — Roblox донат</title>
+<meta name="theme-color" content="#1769ff">
+<style>
+:root{
+  --bg:#f6f9ff; --card:#ffffff; --text:#071325; --muted:#6b7a99; --blue:#1769ff; --blue-100:#e7efff;
+  --line:#e8ecf7; --ok:#1b8f3c; --warn:#b77900; --danger:#c2392a; --shadow:0 8px 28px rgba(23,105,255,.08);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;background:var(--bg);color:var(--text)}
+.container{max-width:820px;margin:0 auto;padding:16px}
+.header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;padding:12px 16px}
+.logo{width:36px;height:36px;border-radius:8px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:900;box-shadow:0 6px 20px rgba(23,105,255,.12)}
+.brand .name{font-weight:900}
+.link{margin-left:auto;color:var(--blue);font-weight:800;cursor:pointer}
+.topnav{display:flex;gap:8px;padding:0 16px 12px}
+.tab{flex:1;text-align:center;padding:10px 8px;border-radius:12px;background:#fff;border:1px solid var(--line);color:var(--muted);font-weight:700;cursor:pointer}
+.tab.active{color:#fff;background:var(--blue);border-color:var(--blue);box-shadow:0 6px 16px rgba(23,105,255,.18)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
+.section-row{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.section-title{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.section-title h3{margin:0;font-size:18px}
+.caption{font-size:12px;color:var(--muted)}
+.row{display:flex;gap:10px}
+.col{flex:1}
+.input{display:flex;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;gap:8px}
+.input input,.input textarea,.input select{border:0;outline:0;width:100%;background:transparent;color:var(--text);font-size:15px}
+.input .copy{margin-left:auto;color:var(--blue);font-weight:800;font-size:13px;cursor:pointer}
+.badge{font-size:12px;color:var(--blue);background:var(--blue-100);border-radius:999px;padding:6px 10px;font-weight:800}
+.helper{font-size:13px;color:var(--muted);margin-top:8px}
+.pills{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.pill{display:flex;align-items:center;justify-content:center;gap:6px;padding:10px;border-radius:12px;background:#fff;border:1px solid var(--line);font-weight:800;cursor:pointer}
+.pill.active{background:var(--blue-100);color:var(--blue);border-color:var(--blue)}
+.robux-icon{width:16px;height:16px;background:var(--blue);mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M6.2 1.2 1.2 6.2l8.6 8.6 5-5L6.2 1.2zm2.1 6.5a2.3 2.3 0 1 1 0 4.6 2.3 2.3 0 0 1 0-4.6z"/></svg>') no-repeat center/contain}
+.price{display:flex;gap:12px}
+.price .box{flex:1;border:1px solid var(--line);border-radius:12px;padding:12px}
+.price .label{font-size:12px;color:var(--muted)}
+.price .value{font-size:20px;font-weight:900;margin-top:4px}
+.methods{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.method{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:#fff;border:1px solid var(--line);cursor:pointer;font-weight:800}
+.method.active{background:var(--blue-100);border-color:var(--blue);color:var(--blue)}
+.paybar{position:sticky;bottom:8px;z-index:20;margin-top:12px}
+.btn{width:100%;border:0;cursor:pointer;padding:12px 14px;border-radius:12px;font-weight:900;color:#fff;background:var(--blue)}
+.btn.secondary{background:#fff;color:var(--blue);border:1px solid var(--blue)}
+.review{display:flex;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.avatar{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#e7efff,#fff);display:grid;place-items:center;color:var(--blue);font-weight:900}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:var(--blue-100);color:var(--blue);font-size:12px;margin:6px 6px 0 0}
+.stars{color:#18c55d}
+.switch{display:inline-flex;border-radius:999px;background:#fff;border:1px solid var(--line);padding:4px}
+.switch button{border:0;background:transparent;padding:8px 12px;border-radius:999px;font-weight:800;cursor:pointer}
+.switch button.active{background:var(--blue);color:#fff}
+.modal{position:fixed;inset:0;display:none;align-items:flex-end;background:rgba(10,20,40,.45);z-index:400}
+.modal.open{display:flex}
+.sheet{width:100%;background:#fff;border-top-left-radius:18px;border-top-right-radius:18px;padding:16px;box-shadow:0 -10px 30px rgba(0,0,0,.12)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.page{display:none}
+.page.active{display:block}
+.chat{display:flex;flex-direction:column;gap:10px;max-height:46vh;overflow:auto;padding-right:6px}
+.msg{display:flex;gap:8px;align-items:flex-end}
+.msg .bubble{max-width:78%;padding:10px 12px;border-radius:12px;background:#fff;border:1px solid var(--line)}
+.msg.user{justify-content:flex-end}
+.msg.user .bubble{background:var(--blue);color:#fff;border-color:var(--blue)}
+.msg .avatar{position:relative;width:34px;height:34px;border-radius:8px;background:var(--blue);display:grid;place-items:center;color:#fff;font-weight:900}
+.msg .avatar .check{position:absolute;right:-6px;bottom:-6px;width:18px;height:18px;border-radius:999px;background:#fff;color:var(--blue);display:grid;place-items:center;font-weight:900;border:2px solid var(--blue)}
+.table{width:100%;border-collapse:collapse;font-size:14px}
+.table td,.table th{padding:8px;border-bottom:1px solid var(--line)}
+.small{font-size:12px;color:var(--muted)}
+.paywindow{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(10,20,40,.45);z-index:410}
+.paywindow.open{display:flex}
+.card-big{background:#fff;border-radius:12px;width:min(720px,96%);padding:16px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.kbd{font-family:ui-monospace,monospace;background:var(--blue-100);color:var(--blue);padding:6px 10px;border-radius:8px}
+.file-preview{max-width:120px;max-height:120px;border-radius:8px;border:1px solid var(--line);object-fit:cover}
+.bottomnav{position:sticky;bottom:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+.bnav{padding:10px 8px;border-radius:12px;text-align:center;font-size:12px;font-weight:800;color:var(--muted);background:#fff;border:1px solid var(--line);cursor:pointer}
+.bnav.active{color:var(--blue);border-color:var(--blue);background:var(--blue-100)}
+.badge-admin{background:var(--blue-100);color:var(--blue);padding:6px 10px;border-radius:10px;font-weight:800;font-size:12px}
+.status-pending{color:var(--warn);font-weight:800}
+.status-approved{color:var(--ok);font-weight:800}
+.status-rejected{color:var(--danger);font-weight:800}
+.img-modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.6);z-index:500}
+.img-modal.open{display:flex}
+.img-modal img{max-width:92%;max-height:92%;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.4)}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="brand">
+    <div class="logo">P</div>
+    <div class="name">Players</div>
+    <div class="badge">Маркетплейс</div>
+    <div id="openAuth" class="link">Войти</div>
+  </div>
+  <div class="topnav">
+    <button class="tab active" data-go="home">Главная</button>
+    <button class="tab" data-go="cabinet">Кабинет</button>
+    <button class="tab" data-go="support">Поддержка</button>
+    <button class="tab" data-go="admin">Админ</button>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- HOME -->
+  <section id="home" class="page active">
+    <div class="card">
+      <div class="section-row">
+        <div class="section-title">
+          <h3 id="modeTitle">Покупка Robux</h3>
+          <div class="caption" id="deliveryHint">Доставка: до 2 ч</div>
+        </div>
+        <div class="switch" style="margin-left:12px">
+          <button id="modeBuyBtn" class="active">Покупка Robux</button>
+          <button id="modeTopupBtn">Пополнение баланса</button>
+        </div>
+      </div>
+
+      <!-- BUY BLOCK -->
+      <div id="buyBlock">
+        <div class="price" style="margin-top:10px">
+          <div class="box">
+            <div class="label">Получу</div>
+            <div class="value"><span id="willGet">100</span> <span class="small">Robux</span></div>
+          </div>
+          <div class="box">
+            <div class="label">Заплачу</div>
+            <div class="value">₽ <span id="willPay">77</span></div>
+          </div>
+        </div>
+
+        <div id="presets" class="pills"></div>
+
+        <div class="helper">Или введите своё количество Robux</div>
+        <div class="input" style="margin-top:8px">
+          <div class="robux-icon" aria-hidden="true"></div>
+          <input id="robuxInput" type="number" min="1" placeholder="Например 350">
+        </div>
+
+        <div class="helper">Способ оплаты</div>
+        <div id="methodsBuy" class="methods"></div>
+
+        <div class="paybar">
+          <button id="buyBtn" class="btn">Купить за 77 ₽</button>
+        </div>
+      </div>
+
+      <!-- TOPUP BLOCK -->
+      <div id="topupBlock" style="display:none">
+        <div style="margin-top:8px">
+          <div class="label small">Введите сумму (₽)</div>
+          <div class="input" style="margin-top:8px"><input id="topupAmountInput" type="number" min="1" placeholder="Например 500"></div>
+        </div>
+
+        <div class="helper" style="margin-top:10px">Способ оплаты</div>
+        <div id="methodsTopup" class="methods"></div>
+
+        <div class="paybar">
+          <button id="topupBtn" class="btn">Создать заявку на пополнение</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title"><h3>Инструкция</h3><div class="caption">Безопасно и просто</div></div>
+      <ol style="margin:0;padding-left:18px;color:#223455">
+        <li>Для покупки: выберите Robux или введите своё, выберите метод и оплатите.</li>
+        <li>Для пополнения: отправьте заявку с чеком — админ проверит и зачислит.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <div class="section-title"><h3>Отзывы</h3><div class="caption"><span id="reviewsCount">0</span> отзывов</div></div>
+      <div id="reviews"></div>
+    </div>
+  </section>
+
+  <!-- CABINET -->
+  <section id="cabinet" class="page">
+    <div class="card">
+      <div class="section-row">
+        <div>
+          <h3>Кабинет</h3>
+          <div class="small">Личный профиль</div>
+        </div>
+        <div class="badge" id="cabUserBadge">Гость</div>
+      </div>
+
+      <div class="row" style="margin-top:10px">
+        <div class="col">
+          <div style="border:1px solid var(--line);border-radius:12px;padding:12px">
+            <div class="small">Баланс</div>
+            <div style="font-weight:900;font-size:20px">₽ <span id="userBalance">0</span></div>
+          </div>
+        </div>
+        <div class="col">
+          <button id="cabTopupOpen" class="btn secondary">+ Пополнить</button>
+        </div>
+      </div>
+
+      <div class="helper" style="margin-top:12px">История покупок (заказы)</div>
+      <table class="table" id="ordersTable">
+        <thead><tr><th>Дата</th><th>Robux</th><th>Сумма</th><th>Статус</th></tr></thead>
+        <tbody></tbody>
+      </table>
+
+      <div class="helper" style="margin-top:10px">Заявки на пополнение</div>
+      <table class="table" id="paymentsTableUser">
+        <thead><tr><th>Дата</th><th>Сумма</th><th>Метод</th><th>Статус</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SUPPORT -->
+  <section id="support" class="page">
+    <div class="card">
+      <div class="section-row">
+        <div><h3>Поддержка</h3><div class="small">Онлайн</div></div>
+        <div class="badge">Поддержка</div>
+      </div>
+
+      <div id="chatBox" class="chat" style="margin-top:8px"></div>
+
+      <div class="row" style="margin-top:10px">
+        <div class="col"><div class="input"><input id="chatInput" placeholder="Напишите сообщение..."></div></div>
+        <div><button id="sendMsg" class="btn">Отправить</button></div>
+      </div>
+      <div class="helper" style="margin-top:8px">Аватар поддержки отмечен синей галочкой.</div>
+    </div>
+  </section>
+
+  <!-- ADMIN -->
+  <section id="admin" class="page">
+    <div class="card">
+      <div class="section-row">
+        <div><h3>Админ панель</h3><div class="small">Управление</div></div>
+        <div class="badge-admin">Только для админа</div>
+      </div>
+
+      <div class="row" style="margin-top:8px">
+        <div class="col"><div class="input"><input id="courseInput" type="number" placeholder="Курс ₽ за 100 Robux"></div></div>
+        <div><button id="saveCourse" class="btn">Сохранить</button></div>
+      </div>
+      <div class="helper" style="margin-top:8px">Текущий курс: ₽ <span id="courseCurrent">77</span> / 100R$</div>
+
+      <hr style="margin:12px 0;border:0;border-top:1px solid var(--line)">
+
+      <div class="helper">Пресеты Robux</div>
+      <table class="table" id="itemsTable"><thead><tr><th>Значение</th><th></th></tr></thead><tbody></tbody></table>
+      <div class="row" style="margin-top:8px"><div class="col"><div class="input"><input id="newPreset" type="number" placeholder="Новый пресет"></div></div><div><button id="addPreset" class="btn">Добавить</button></div></div>
+
+      <hr style="margin:12px 0;border:0;border-top:1px solid var(--line)">
+
+      <div class="helper">Способы оплаты (включить/выключить и инструкция)</div>
+      <table class="table" id="methodsTable"><thead><tr><th>Название</th><th>Вкл</th><th>Инструкция</th></tr></thead><tbody></tbody></table>
+
+      <hr style="margin:12px 0;border:0;border-top:1px solid var(--line)">
+
+      <div class="helper">Реквизиты СБП</div>
+      <div class="grid2" style="margin-top:8px">
+        <div class="input"><input id="sbpName" placeholder="Получатель"></div>
+        <div class="input"><input id="sbpAcc" placeholder="Телефон / ИНН"></div>
+      </div>
+      <div class="input" style="margin-top:8px"><input id="sbpCom" placeholder="Комментарий (подставляется в платёж)"></div>
+      <div style="margin-top:8px"><button id="saveSBP" class="btn">Сохранить СБП</button></div>
+
+      <hr style="margin:12px 0;border:0;border-top:1px solid var(--line)">
+
+      <div class="helper">Заявки на пополнение (платежи)</div>
+      <table class="table" id="adminPaymentsTable"><thead><tr><th>Пользователь</th><th>Сумма</th><th>Метод</th><th>Статус</th><th>Действия</th></tr></thead><tbody></tbody></table>
+
+      <hr style="margin:12px 0;border:0;border-top:1px solid var(--line)">
+
+      <div class="helper">Заказы (покупки Robux)</div>
+      <table class="table" id="adminOrdersTable"><thead><tr><th>Пользователь</th><th>Robux</th><th>Сумма</th><th>Статус</th><th>Действия</th></tr></thead><tbody></tbody></table>
+
+      <hr style="margin:12px 0;border:0;border-top:1px solid var(--line)">
+
+      <div class="helper">Чаты поддержки</div>
+      <div id="adminChatList" class="small" style="margin-top:8px"></div>
+
+      <div id="adminChatBox" style="display:none;margin-top:10px">
+        <div class="card">
+          <div class="section-row"><div><h3 id="adminChatTitle">Чат</h3><div id="adminChatUser" class="small"></div></div></div>
+          <div id="adminChatMessages" class="chat" style="max-height:30vh"></div>
+          <div class="row" style="margin-top:8px">
+            <div class="col"><div class="input"><input id="adminChatInput" placeholder="Ответить..."></div></div>
+            <div><button id="adminSend" class="btn">Отправить</button></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- AUTH MODAL -->
+<div id="authModal" class="modal"><div class="sheet">
+  <h3 id="authTitle">Вход</h3>
+  <div class="input" style="margin-top:8px"><input id="authEmail" type="email" placeholder="Email"></div>
+  <div class="input" style="margin-top:8px"><input id="authPass" type="password" placeholder="Пароль"></div>
+  <div class="grid2" style="margin-top:10px">
+    <button id="authDo" class="btn">Продолжить</button>
+    <button id="authToggle" class="btn secondary">Регистрация</button>
+  </div>
+  <div class="helper" style="margin-top:8px">Админ: admin@players.app / admin123</div>
+</div></div>
+
+<!-- RBX LOGIN modal -->
+<div id="loginModal" class="modal"><div class="sheet">
+  <h3>Ваш логин в Roblox</h3>
+  <div class="input" style="margin-top:8px"><input id="rbxLogin" placeholder="Никнейм Roblox"></div>
+  <div class="grid2" style="margin-top:10px">
+    <button id="rbxConfirm" class="btn">Далее</button>
+    <button id="rbxCancel" class="btn secondary">Отмена</button>
+  </div>
+  <div class="helper" style="margin-top:8px">Укажите логин для корректного зачисления.</div>
+</div></div>
+
+<!-- PAY modal -->
+<div id="payModal" class="paywindow"><div class="card-big">
+  <div class="section-row"><h3 id="payTitle">Оплата</h3><div id="payClose" class="link">Закрыть</div></div>
+  <div id="payTabs" class="methods" style="margin-top:8px"></div>
+  <div id="payContent" style="margin-top:12px">
+    <!-- SBP view -->
+    <div id="paySBP" style="display:none">
+      <div class="row">
+        <div class="col"><div style="width:150px;height:150px;background:conic-gradient(from 45deg,#1769ff,#9ec0ff);border-radius:12px;margin:auto"></div></div>
+        <div class="col">
+          <div class="helper">Сумма</div><div style="font-weight:900;font-size:22px">₽ <span id="payAmount">0</span></div>
+          <div class="helper" style="margin-top:8px">Получатель</div><div class="input"><input id="pay_sbp_rcv" readonly><span class="copy" data-copy="pay_sbp_rcv">Копировать</span></div>
+          <div class="helper" style="margin-top:8px">Телефон/ИНН</div><div class="input"><input id="pay_sbp_acc" readonly><span class="copy" data-copy="pay_sbp_acc">Копировать</span></div>
+          <div class="helper" style="margin-top:8px">Комментарий</div><div class="input"><input id="pay_sbp_com" readonly><span class="copy" data-copy="pay_sbp_com">Копировать</span></div>
+        </div>
+      </div>
+      <div style="margin-top:8px"><div class="helper">Загрузите скрин оплаты (чек)</div><input id="payScreenshot" type="file" accept="image/*"><div id="payPreview" style="margin-top:8px"></div></div>
+      <div class="row" style="margin-top:12px"><div class="col"><button id="payCancelBtn" class="btn secondary">Отмена</button></div><div class="col"><button id="paySendBtn" class="btn">Отправить чек</button></div></div>
+    </div>
+
+    <!-- OTHER view -->
+    <div id="payOther" style="display:none">
+      <div class="input"><textarea id="payOtherInstr" rows="4" placeholder="Инструкция"></textarea></div>
+      <div style="margin-top:8px"><div class="helper">Загрузите скрин оплаты</div><input id="payScreenshot2" type="file" accept="image/*"><div id="payPreview2" style="margin-top:8px"></div></div>
+      <div class="row" style="margin-top:12px"><div class="col"><button id="payCancelBtn2" class="btn secondary">Отмена</button></div><div class="col"><button id="paySendBtn2" class="btn">Отправить чек</button></div></div>
+    </div>
+
+    <!-- BALANCE view -->
+    <div id="payBalance" style="display:none">
+      <div class="helper">Оплата с баланса — списание произойдёт мгновенно</div>
+      <div style="margin-top:8px" class="small">Ваш баланс: ₽ <span id="balNow">0</span></div>
+      <div class="row" style="margin-top:12px"><div class="col"><button id="payCancelBal" class="btn secondary">Отмена</button></div><div class="col"><button id="payUseBal" class="btn">Оплатить с баланса</button></div></div>
+    </div>
+
+  </div>
+</div></div>
+
+<!-- TOPUP modal -->
+<div id="topupModal" class="modal"><div class="sheet">
+  <h3>Заявка на пополнение</h3>
+  <div class="input" style="margin-top:8px"><input id="topupAmount" type="number" placeholder="Сумма (₽)"></div>
+  <div class="helper" style="margin-top:8px">Метод: <span id="topupMethodName"></span></div>
+  <div id="topupSBPBlock" style="margin-top:8px;display:none">
+    <div class="input"><input id="topup_sbp_rcv" readonly><span class="copy" data-copy="topup_sbp_rcv">Копировать</span></div>
+    <div class="input" style="margin-top:8px"><input id="topup_sbp_acc" readonly><span class="copy" data-copy="topup_sbp_acc">Копировать</span></div>
+    <div class="input" style="margin-top:8px"><input id="topup_sbp_com" readonly><span class="copy" data-copy="topup_sbp_com">Копировать</span></div>
+  </div>
+  <div style="margin-top:8px"><div class="helper">Загрузите скрин оплаты</div><input id="topupScreenshot" type="file" accept="image/*"><div id="topupPreview" style="margin-top:8px"></div></div>
+  <div class="grid2" style="margin-top:12px"><button id="topupSubmit" class="btn">Отправить заявку</button><button id="topupCancel" class="btn secondary">Отмена</button></div>
+  <div class="helper" style="margin-top:8px">Заявка будет проверена админом. Баланс не зачисляется автоматически.</div>
+</div></div>
+
+<!-- image viewer -->
+<div id="imgModal" class="img-modal"><img id="imgModalImg" src=""><div style="position:absolute;top:18px;right:18px"><button id="imgClose" class="btn secondary">Закрыть</button></div></div>
+
+<nav class="bottomnav">
+  <div class="bnav active" data-go="home">Главная</div>
+  <div class="bnav" data-go="cabinet">Кабинет</div>
+  <div class="bnav" data-go="support">Поддержка</div>
+  <div class="bnav" data-go="admin">Админ</div>
+</nav>
+
+<script>
+/* ====== Storage helpers ====== */
+const LS = {
+  get(k,d){try{return JSON.parse(localStorage.getItem(k)) ?? d}catch(e){return d}},
+  set(k,v){localStorage.setItem(k, JSON.stringify(v))}
+};
+
+/* ====== App state (persisted) ====== */
+const state = {
+  course: LS.get('course', 77),
+  presets: LS.get('presets', [100,200,300,400,500,1000,1500]),
+  reviews: LS.get('reviews', [
+    {name:'Kek Efn', tags:['Низкая комиссия','Быстро'], game:'Армия RP', stars:5, date:new Date().toISOString().slice(0,10)}
+  ]),
+  sbp: LS.get('sbp', {rcv:'ИП Players', acc:'+7 900 000-00-00', com:'Заказ Players'}),
+  users: LS.get('users', [{email:'admin@players.app', pass:'admin123', role:'admin', balance:0}]),
+  chats: LS.get('chats', {}),
+  currentUser: LS.get('currentUser', null),
+  methods: LS.get('methods', [
+    {key:'sbp', name:'СБП', enabled:true, instr:'Оплатите по реквизитам СБП.'},
+    {key:'card', name:'Карта', enabled:true, instr:'Переведите на карту и приложите чек.'},
+    {key:'qiwi', name:'Qiwi', enabled:true, instr:'Оплата через Qiwi.'},
+    {key:'yoomoney', name:'YooMoney', enabled:false, instr:'Оплата через YooMoney.'},
+    {key:'balance', name:'Баланс', enabled:true, instr:'Оплата с баланса аккаунта.'}
+  ]),
+  orders: LS.get('orders', []),
+  payments: LS.get('payments', []),
+  ui: { mode:'buy', selectedBuyMethod: 'sbp', selectedTopupMethod: 'sbp' },
+  cart: {robux:100, amount:0, rbxLogin:''}
+};
+function saveAll(){ LS.set('course', state.course); LS.set('presets', state.presets); LS.set('reviews', state.reviews);
+  LS.set('sbp', state.sbp); LS.set('users', state.users); LS.set('chats', state.chats); LS.set('currentUser', state.currentUser);
+  LS.set('methods', state.methods); LS.set('orders', state.orders); LS.set('payments', state.payments);
+}
+
+/* ====== Helpers ====== */
+const $ = (q,root=document)=>root.querySelector(q);
+const $$ = (q,root=document)=>[...root.querySelectorAll(q)];
+function getUser(email){ return state.users.find(u=>u.email===email) }
+function now(){ return Date.now() }
+function uid(prefix='id'){ return (prefix||'id') + '_' + Date.now() + '_' + Math.floor(Math.random()*9000) }
+function formatStatus(s){ return s==='pending'?'Ожидает':s==='approved'?'Подтверждено':'Отклонено' }
+
+/* ====== Navigation ====== */
+function go(id){
+  $$('.page').forEach(p=>p.classList.toggle('active', p.id===id));
+  $$('.tab').forEach(t=>t.classList.toggle('active', t.dataset.go===id));
+  $$('.bnav').forEach(b=>b.classList.toggle('active', b.dataset.go===id));
+  if(id==='admin' && requireAdmin()) renderAdminAll();
+  if(id==='support') renderChat();
+  if(id==='cabinet') renderCabinet();
+}
+$$('[data-go]').forEach(el=>el.addEventListener('click', ()=>go(el.dataset.go)));
+
+/* ====== Mode toggle (buy / topup) ====== */
+const modeBuyBtn = $('#modeBuyBtn'), modeTopupBtn = $('#modeTopupBtn');
+const buyBlock = $('#buyBlock'), topupBlock = $('#topupBlock'), modeTitle = $('#modeTitle');
+function setMode(m){
+  state.ui.mode = m;
+  if(m==='buy'){ buyBlock.style.display='block'; topupBlock.style.display='none'; modeBuyBtn.classList.add('active'); modeTopupBtn.classList.remove('active'); modeTitle.textContent='Покупка Robux'; }
+  else { buyBlock.style.display='none'; topupBlock.style.display='block'; modeBuyBtn.classList.remove('active'); modeTopupBtn.classList.add('active'); modeTitle.textContent='Пополнение баланса'; }
+  renderMethodsBuy(); renderMethodsTopup();
+}
+modeBuyBtn.addEventListener('click', ()=> setMode('buy'));
+modeTopupBtn.addEventListener('click', ()=> setMode('topup'));
+
+/* ====== Presets & buy calculator ====== */
+const willGet = $('#willGet'), willPay = $('#willPay'), presetsWrap = $('#presets'), robuxInput = $('#robuxInput');
+function calcPrice(robux){ return Math.max(1, Math.round(robux * state.course / 100)); }
+function setRobux(v){
+  state.cart.robux = Math.max(1, parseInt(v)||1);
+  state.cart.amount = calcPrice(state.cart.robux);
+  willGet.textContent = state.cart.robux;
+  willPay.textContent = state.cart.amount;
+  $('#buyBtn').textContent = `Купить за ${state.cart.amount} ₽`;
+  highlightPresets();
+}
+function renderPresets(){
+  presetsWrap.innerHTML = '';
+  state.presets.forEach(v=>{
+    const b = document.createElement('button'); b.className='pill'; b.innerHTML = `<span class="robux-icon" aria-hidden="true"></span>${v}`;
+    b.addEventListener('click', ()=> setRobux(v));
+    presetsWrap.appendChild(b);
+  });
+  highlightPresets();
+}
+function highlightPresets(){
+  [...presetsWrap.children].forEach(ch=>{
+    const val = parseInt(ch.textContent.trim());
+    ch.classList.toggle('active', val===state.cart.robux);
+  });
+}
+robuxInput.addEventListener('input', e=>{
+  const v = parseInt(e.target.value||'0');
+  if(!isNaN(v) && v>0) setRobux(v);
+});
+setRobux(state.cart.robux);
+renderPresets();
+
+/* ====== Methods rendering (buy & topup) ====== */
+function renderMethods(container, selectedKey, includeBalance, onSelect){
+  container.innerHTML = '';
+  state.methods.forEach(m=>{
+    if(!m.enabled) return;
+    if(!includeBalance && m.key==='balance') return;
+    const el = document.createElement('div'); el.className = 'method' + (m.key===selectedKey ? ' active' : '');
+    const color = m.key==='sbp' ? '#1769ff' : m.key==='card' ? '#2563eb' : m.key==='qiwi' ? '#f59e0b' : m.key==='yoomoney' ? '#6b7280' : '#0b90a0';
+    el.innerHTML = `<span class="icon" style="width:16px;height:16px;border-radius:4px;background:${color};display:inline-block"></span> ${m.name}`;
+    el.addEventListener('click', ()=>{ onSelect(m.key); renderMethods(container, m.key, includeBalance, onSelect); });
+    container.appendChild(el);
+  });
+}
+const methodsBuyBox = $('#methodsBuy'), methodsTopupBox = $('#methodsTopup');
+function renderMethodsBuy(){ renderMethods(methodsBuyBox, state.ui.selectedBuyMethod, true, (k)=>{ state.ui.selectedBuyMethod = k; }); }
+function renderMethodsTopup(){ renderMethods(methodsTopupBox, state.ui.selectedTopupMethod, false, (k)=>{ state.ui.selectedTopupMethod = k; $('#topupMethodName').textContent = state.methods.find(x=>x.key===k)?.name || k; }); }
+renderMethodsBuy(); renderMethodsTopup();
+
+/* ====== Reviews ====== */
+function renderReviews(){
+  const box = $('#reviews'), cnt = $('#reviewsCount');
+  box.innerHTML = '';
+  state.reviews.forEach(r=>{
+    const el = document.createElement('div'); el.className='review';
+    el.innerHTML = `<div class="avatar">${r.name[0].toUpperCase()}</div>
+      <div style="flex:1">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div style="font-weight:900">${r.name} <span class="small">| ${new Date(r.date).toLocaleDateString()}</span></div>
+          <div class="stars">${'★'.repeat(r.stars||5)}</div>
+        </div>
+        <div>${r.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+        ${r.game?`<div class="small" style="margin-top:6px">${r.game}</div>`:''}
+      </div>`;
+    box.appendChild(el);
+  });
+  cnt.textContent = state.reviews.length;
+}
+renderReviews();
+
+/* ====== Cabinet (orders & payments rendering) ====== */
+function renderCabinet(){
+  $('#cabUserBadge').textContent = state.currentUser ? state.currentUser.email.split('@')[0] : 'Гость';
+  $('#userBalance').textContent = state.currentUser ? (getUser(state.currentUser.email).balance || 0) : 0;
+  renderUserOrders();
+  renderUserPayments();
+}
+function renderUserOrders(){
+  const tbody = $('#ordersTable tbody'); tbody.innerHTML = '';
+  if(!state.currentUser){ tbody.innerHTML = `<tr><td colspan="4" class="small">Войдите, чтобы видеть историю</td></tr>`; return; }
+  const rows = state.orders.filter(o=>o.user === state.currentUser.email);
+  if(!rows.length){ tbody.innerHTML = `<tr><td colspan="4" class="small">Нет заказов</td></tr>`; return; }
+  tbody.innerHTML = rows.slice().reverse().map(o=>{
+    return `<tr>
+      <td>${new Date(o.time).toLocaleString()}</td>
+      <td>${o.robux}</td>
+      <td>₽ ${o.amount}</td>
+      <td class="${o.status==='pending'?'status-pending':o.status==='approved'?'status-approved':'status-rejected'}">${formatStatus(o.status)}</td>
+    </tr>`;
+  }).join('');
+}
+function renderUserPayments(){
+  const tbody = $('#paymentsTableUser tbody'); tbody.innerHTML = '';
+  if(!state.currentUser){ tbody.innerHTML = `<tr><td colspan="4" class="small">Войдите, чтобы видеть заявки</td></tr>`; return; }
+  const rows = state.payments.filter(p=>p.user === state.currentUser.email);
+  if(!rows.length){ tbody.innerHTML = `<tr><td colspan="4" class="small">Нет заявок на пополнение</td></tr>`; return; }
+  tbody.innerHTML = rows.slice().reverse().map(p=>{
+    return `<tr>
+      <td>${new Date(p.time).toLocaleString()}</td>
+      <td>₽ ${p.amount}</td>
+      <td>${p.method}</td>
+      <td class="${p.status==='pending'?'status-pending':p.status==='approved'?'status-approved':'status-rejected'}">${formatStatus(p.status)}</td>
+    </tr>`;
+  }).join('');
+}
+
+/* ====== Topup flow (create payment request) ====== */
+const cabTopupOpen = $('#cabTopupOpen');
+const topupModal = $('#topupModal');
+const topupAmountInput = $('#topupAmount');
+const topupScreenshot = $('#topupScreenshot');
+const topupPreview = $('#topupPreview');
+let topupPreviewData = null;
+
+cabTopupOpen.addEventListener('click', ()=>{
+  if(!state.currentUser){ openAuth(); return; }
+  if(!state.methods.find(m=>m.key===state.ui.selectedTopupMethod && m.enabled)) {
+    const first = state.methods.find(m=>m.enabled && m.key!=='balance');
+    state.ui.selectedTopupMethod = first ? first.key : 'sbp';
+  }
+  renderMethodsTopup();
+  $('#topupMethodName').textContent = state.methods.find(x=>x.key===state.ui.selectedTopupMethod)?.name || '';
+  topupAmountInput.value = '';
+  topupPreview.innerHTML = '';
+  topupScreenshot.value = '';
+  topupPreviewData = null;
+
+  if(state.ui.selectedTopupMethod === 'sbp'){
+    $('#topupSBPBlock').style.display = 'block';
+    $('#topup_sbp_rcv').value = state.sbp.rcv;
+    $('#topup_sbp_acc').value = state.sbp.acc;
+    $('#topup_sbp_com').value = state.sbp.com;
+  } else {
+    $('#topupSBPBlock').style.display = 'none';
+  }
+  topupModal.classList.add('open');
+});
+$('#topupCancel').addEventListener('click', ()=> topupModal.classList.remove('open'));
+
+topupScreenshot.addEventListener('change', async (e)=>{
+  const f = e.target.files[0]; if(!f) return;
+  topupPreviewData = await fileToDataURL(f);
+  topupPreview.innerHTML = `<img class="file-preview" src="${topupPreviewData}">`;
+});
+$('#topupSubmit').addEventListener('click', ()=>{
+  const amount = parseInt(topupAmountInput.value||'0'); if(!(amount>0)) return alert('Введите сумму');
+  const method = state.ui.selectedTopupMethod || 'sbp';
+  if(method !== 'balance' && !topupPreviewData) return alert('Загрузите скрин оплаты');
+  if(!state.currentUser){ alert('Войдите'); topupModal.classList.remove('open'); openAuth(); return; }
+  const p = { id: uid('pay'), user: state.currentUser.email, amount, method, status: 'pending', screenshot: topupPreviewData || null, time: now() };
+  state.payments.push(p); saveAll(); topupModal.classList.remove('open'); alert('Заявка отправлена на проверку админом'); renderCabinet(); if(state.currentUser?.role==='admin') renderAdminAll();
+});
+
+/* ====== Support chat (user) ====== */
+const chatBox = $('#chatBox'), chatInput = $('#chatInput'), sendMsg = $('#sendMsg');
+function currentEmail(){ return state.currentUser ? state.currentUser.email : 'guest@players.app' }
+function ensureChat(){ const k = currentEmail(); if(!state.chats[k]) state.chats[k] = [{sender:'support', text:'Здравствуйте! Чем помочь?', time: now()}]; }
+function renderChat(){
+  ensureChat(); const k = currentEmail(); chatBox.innerHTML = '';
+  (state.chats[k]||[]).forEach(m=>{
+    const isUser = m.sender === 'user';
+    const div = document.createElement('div'); div.className = 'msg ' + (isUser?'user':'');
+    div.innerHTML = isUser ? `<div class="bubble">${m.text}</div><div class="avatar">U</div>` : `<div class="avatar">S<span class="check">✓</span></div><div class="bubble">${m.text}</div>`;
+    chatBox.appendChild(div);
+  });
+  chatBox.scrollTop = chatBox.scrollHeight;
+  saveAll();
+}
+sendMsg.addEventListener('click', ()=>{
+  const t = chatInput.value.trim(); if(!t) return;
+  ensureChat(); state.chats[currentEmail()].push({sender:'user', text:t, time: now()});
+  chatInput.value = ''; renderChat(); renderAdminChats();
+});
+
+/* ====== Auth ====== */
+const authModal = $('#authModal'), openAuthBtn = $('#openAuth');
+const authEmail = $('#authEmail'), authPass = $('#authPass');
+const authDo = $('#authDo'), authToggle = $('#authToggle');
+let authMode = 'login';
+function openAuth(){ authModal.classList.add('open'); }
+openAuthBtn.addEventListener('click', openAuth);
+authToggle.addEventListener('click', ()=>{ authMode = authMode === 'login' ? 'register' : 'login'; $('#authTitle').textContent = authMode==='login'?'Вход':'Регистрация'; authToggle.textContent = authMode==='login'?'Регистрация':'У меня есть аккаунт'; });
+authDo.addEventListener('click', ()=> {
+  const email = (authEmail.value||'').trim().toLowerCase(); const pass = authPass.value||'';
+  if(!email||!pass) return alert('Заполните email и пароль');
+  if(authMode==='register'){
+    if(state.users.find(u=>u.email===email)) return alert('Email уже зарегистрирован');
+    state.users.push({email, pass, role:'user', balance:0}); state.currentUser = {email, role:'user'};
+  } else {
+    const u = state.users.find(u=>u.email===email && u.pass===pass); if(!u) return alert('Неверные данные'); state.currentUser = {email: u.email, role: u.role};
+  }
+  saveAll(); authModal.classList.remove('open'); openAuthBtn.textContent = 'Аккаунт'; renderCabinet(); renderChat(); if(state.currentUser.role==='admin') renderAdminAll();
+});
+authModal.addEventListener('click', (e)=>{ if(e.target===authModal) authModal.classList.remove('open'); });
+
+/* ====== Buy flow (login -> pay modal) ====== */
+const rbxLogin = $('#rbxLogin'), rbxConfirm = $('#rbxConfirm'), rbxCancel = $('#rbxCancel');
+const buyBtn = $('#buyBtn');
+
+buyBtn.addEventListener('click', ()=>{
+  if(state.ui.mode === 'topup'){ $('#topupBtn').click(); return; }
+  if(!state.ui.selectedBuyMethod) state.ui.selectedBuyMethod = state.methods.find(m=>m.enabled)?.key || 'sbp';
+  if(state.ui.selectedBuyMethod === 'balance'){
+    if(!state.currentUser){ openAuth(); return; }
+    const u = getUser(state.currentUser.email);
+    if((u.balance||0) < state.cart.amount) { alert('Недостаточно средств на балансе'); return; }
+    if(!confirm(`Списать ₽${state.cart.amount} с баланса и купить ${state.cart.robux} Robux?`)) return;
+    u.balance -= state.cart.amount;
+    const ord = { id: uid('ord'), user: state.currentUser.email, robux: state.cart.robux, amount: state.cart.amount, login: state.cart.rbxLogin||'', method:'balance', status:'approved', screenshot:null, time: now() };
+    state.orders.push(ord); saveAll(); renderCabinet(); alert('Оплачено с баланса. Заказ завершён.');
+    return;
+  }
+  if(!state.currentUser){ openAuth(); return; }
+  rbxLogin.value = state.cart.rbxLogin || '';
+  $('#loginModal').classList.add('open');
+});
+rbxCancel.addEventListener('click', ()=> $('#loginModal').classList.remove('open'));
+$('#loginModal').addEventListener('click', (e)=>{ if(e.target.id==='loginModal') $('#loginModal').classList.remove('open'); });
+rbxConfirm.addEventListener('click', ()=> {
+  const v = rbxLogin.value.trim(); if(!v) return alert('Введите логин Roblox');
+  state.cart.rbxLogin = v; $('#loginModal').classList.remove('open');
+  openPayModal();
+});
+
+/* ====== Pay modal logic ====== */
+const payModal = $('#payModal'), payClose = $('#payClose');
+const payTabs = $('#payTabs'), paySBP = $('#paySBP'), payOther = $('#payOther'), payBalance = $('#payBalance');
+const payAmount = $('#payAmount'), pay_sbp_rcv = $('#pay_sbp_rcv'), pay_sbp_acc = $('#pay_sbp_acc'), pay_sbp_com = $('#pay_sbp_com');
+const payScreenshot = $('#payScreenshot'), payPreview = $('#payPreview');
+const payScreenshot2 = $('#payScreenshot2'), payPreview2 = $('#payPreview2');
+const paySendBtn = $('#paySendBtn'), paySendBtn2 = $('#paySendBtn2');
+const payCancelBtn = $('#payCancelBtn'), payCancelBtn2 = $('#payCancelBtn2');
+const payUseBal = $('#payUseBal'), payCancelBal = $('#payCancelBal');
+let payScreenshotData = null;
+
+function openPayModal(){
+  renderPayTabs();
+  showPayFor(state.ui.selectedBuyMethod);
+  payModal.classList.add('open');
+}
+payClose.addEventListener('click', ()=> payModal.classList.remove('open'));
+payCancelBtn.addEventListener('click', ()=> payModal.classList.remove('open'));
+payCancelBtn2.addEventListener('click', ()=> payModal.classList.remove('open'));
+payCancelBal.addEventListener('click', ()=> payModal.classList.remove('open'));
+payModal.addEventListener('click', (e)=>{ if(e.target===payModal) payModal.classList.remove('open'); });
+
+function renderPayTabs(){
+  payTabs.innerHTML = '';
+  state.methods.forEach(m=>{
+    if(!m.enabled) return;
+    const el = document.createElement('div'); el.className = 'method' + (state.ui.selectedBuyMethod===m.key ? ' active' : '');
+    const color = m.key==='sbp' ? '#1769ff' : m.key==='card' ? '#2563eb' : m.key==='qiwi' ? '#f59e0b' : m.key==='yoomoney' ? '#6b7280' : '#0b90a0';
+    el.innerHTML = `<span class="icon" style="width:16px;height:16px;border-radius:4px;background:${color};display:inline-block"></span> ${m.name}`;
+    el.addEventListener('click', ()=> { state.ui.selectedBuyMethod = m.key; showPayFor(m.key); renderPayTabs(); });
+    payTabs.appendChild(el);
+  });
+}
+function showPayFor(key){
+  state.ui.selectedBuyMethod = key;
+  const method = state.methods.find(m=>m.key===key);
+  payAmount.textContent = state.cart.amount;
+  pay_sbp_rcv.value = state.sbp.rcv; pay_sbp_acc.value = state.sbp.acc;
+  pay_sbp_com.value = state.sbp.com || ('Оплата '+ (state.currentUser?.email || 'гость') + ' @' + state.cart.rbxLogin);
+
+  $('#balNow').textContent = getUser(state.currentUser.email).balance || 0;
+  paySBP.style.display = (key==='sbp') ? 'block' : 'none';
+  payOther.style.display = (key!=='sbp' && key!=='balance') ? 'block' : 'none';
+  payBalance.style.display = (key==='balance') ? 'block' : 'none';
+  $('#payOtherInstr').value = (method?.instr||'');
+
+  payPreview.innerHTML = ''; payPreview2.innerHTML=''; payScreenshot.value=''; payScreenshot2.value=''; payScreenshotData = null;
+}
+
+/* screenshot handling */
+payScreenshot.addEventListener('change', async (e)=>{ const f = e.target.files[0]; if(!f) return; payScreenshotData = await fileToDataURL(f); payPreview.innerHTML = `<img class="file-preview" src="${payScreenshotData}">`; });
+payScreenshot2.addEventListener('change', async (e)=>{ const f = e.target.files[0]; if(!f) return; payScreenshotData = await fileToDataURL(f); payPreview2.innerHTML = `<img class="file-preview" src="${payScreenshotData}">`; });
+
+/* send non-balance purchase (creates order pending) */
+paySendBtn.addEventListener('click', ()=> {
+  if(!payScreenshotData) return alert('Загрузите скрин оплаты');
+  createOrderWithScreenshot(payScreenshotData);
+});
+paySendBtn2.addEventListener('click', ()=> {
+  if(!payScreenshotData) return alert('Загрузите скрин оплаты');
+  createOrderWithScreenshot(payScreenshotData);
+});
+
+/* use balance for purchase */
+payUseBal.addEventListener('click', ()=>{
+  const u = getUser(state.currentUser.email);
+  if((u.balance||0) < state.cart.amount) return alert('Недостаточно средств на балансе');
+  if(!confirm(`Списать ₽${state.cart.amount} с баланса и купить ${state.cart.robux} Robux?`)) return;
+  u.balance -= state.cart.amount;
+  const ord = { id: uid('ord'), user: state.currentUser.email, robux: state.cart.robux, amount: state.cart.amount, login: state.cart.rbxLogin||'', method: 'balance', status: 'approved', screenshot: null, time: now() };
+  state.orders.push(ord); saveAll(); renderCabinet(); payModal.classList.remove('open'); alert('Оплачено с баланса. Заказ выполнен (демо).');
+});
+
+/* helper: create order with screenshot pending */
+function createOrderWithScreenshot(screenshotData){
+  if(!state.currentUser){ alert('Войдите'); payModal.classList.remove('open'); openAuth(); return; }
+  const ord = { id: uid('ord'), user: state.currentUser.email, robux: state.cart.robux, amount: state.cart.amount, login: state.cart.rbxLogin||'', method: state.ui.selectedBuyMethod || 'sbp', status:'pending', screenshot: screenshotData, time: now() };
+  state.orders.push(ord); saveAll(); renderCabinet(); payModal.classList.remove('open'); alert('Заказ создан и отправлен на проверку.');
+}
+
+/* ====== Copy helpers ====== */
+document.addEventListener('click', (e)=>{
+  const el = e.target;
+  if(el.classList.contains('copy')){
+    const id = el.dataset.copy; const inp = document.getElementById(id);
+    if(!inp) return;
+    const text = inp.value || inp.textContent || '';
+    navigator.clipboard.writeText(text);
+    const prev = el.textContent; el.textContent = 'Скопировано'; setTimeout(()=> el.textContent = prev, 1200);
+  }
+});
+
+/* ====== Admin panel ====== */
+function requireAdmin(){ if(!state.currentUser || state.currentUser.role!=='admin'){ return false } return true; }
+
+function renderAdminAll(){
+  if(!requireAdmin()){ alert('Требуются права админа'); go('home'); return; }
+  $('#courseCurrent').textContent = state.course;
+  $('#sbpName').value = state.sbp.rcv || '';
+  $('#sbpAcc').value = state.sbp.acc || '';
+  $('#sbpCom').value = state.sbp.com || '';
+
+  // presets table
+  const itemsBody = $('#itemsTable tbody'); itemsBody.innerHTML = '';
+  state.presets.forEach((v,i)=>{ const tr = document.createElement('tr'); tr.innerHTML = `<td>${v}</td><td><button class="btn secondary" data-preset-del="${i}">Удалить</button></td>`; itemsBody.appendChild(tr); });
+  $$('[data-preset-del]', itemsBody).forEach(b=>b.addEventListener('click', ()=>{ const idx = +b.dataset.presetDel; state.presets.splice(idx,1); saveAll(); renderPresets(); renderAdminAll(); }));
+
+  // methods table
+  const methodsBody = $('#methodsTable tbody'); methodsBody.innerHTML = '';
+  state.methods.forEach((m,i)=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${m.name} <span class="small">(${m.key})</span></td>
+      <td><input type="checkbox" data-mi="${i}" ${m.enabled? 'checked':''}></td>
+      <td><input data-mi-instr="${i}" value="${m.instr}" style="width:100%"></td>`;
+    methodsBody.appendChild(tr);
+  });
+  $$('[data-mi]', methodsBody).forEach(cb=> cb.addEventListener('change', ()=>{ const idx = +cb.dataset.mi; state.methods[idx].enabled = cb.checked; saveAll(); renderMethodsBuy(); renderMethodsTopup(); if($('#payModal').classList.contains('open')) renderPayTabs(); }));
+  $$('[data-mi-instr]', methodsBody).forEach(inp=> inp.addEventListener('input', ()=>{ const idx = +inp.getAttribute('data-mi-instr'); state.methods[idx].instr = inp.value; saveAll(); }));
+
+  renderAdminPayments();
+  renderAdminOrders();
+  renderAdminChats();
+}
+function renderAdminPayments(){
+  const tbody = $('#adminPaymentsTable tbody'); tbody.innerHTML = '';
+  state.payments.slice().reverse().forEach(p=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${p.user}</td><td>₽ ${p.amount}</td><td>${p.method}</td><td class="${p.status==='pending'?'status-pending':p.status==='approved'?'status-approved':'status-rejected'}">${formatStatus(p.status)}</td>
+      <td>
+        ${p.screenshot? `<button class="btn secondary" data-pay-view="${p.id}">Скрин</button>` : ''}
+        ${p.status==='pending' ? `<button class="btn" data-pay-approve="${p.id}">Подтвердить</button><button class="btn secondary" data-pay-reject="${p.id}">Отклонить</button>` : ''}
+      </td>`;
+    tbody.appendChild(tr);
+  });
+  $$('[data-pay-view]', tbody).forEach(b=>b.addEventListener('click', ()=>{ const id=b.dataset.payView; const p = state.payments.find(x=>x.id===id); if(!p) return alert('Не найдено'); openImageModal(p.screenshot); }));
+  $$('[data-pay-approve]', tbody).forEach(b=>b.addEventListener('click', ()=>{ const id=b.dataset.payApprove; const p = state.payments.find(x=>x.id===id); if(!p || p.status!=='pending') return; p.status='approved'; const u = getUser(p.user); if(u) u.balance = (u.balance||0) + p.amount; saveAll(); alert('Платёж подтверждён и баланс начислен'); renderAdminPayments(); renderCabinet(); }));
+  $$('[data-pay-reject]', tbody).forEach(b=>b.addEventListener('click', ()=>{ const id=b.dataset.payReject; const p = state.payments.find(x=>x.id===id); if(!p || p.status!=='pending') return; p.status='rejected'; saveAll(); alert('Платёж отклонён'); renderAdminPayments(); }));
+}
+function renderAdminOrders(){
+  const tbody = $('#adminOrdersTable tbody'); tbody.innerHTML = '';
+  state.orders.slice().reverse().forEach(o=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${o.user}</td><td>${o.robux}</td><td>₽ ${o.amount}</td><td class="${o.status==='pending'?'status-pending':o.status==='approved'?'status-approved':'status-rejected'}">${formatStatus(o.status)}</td>
+      <td>
+        ${o.screenshot? `<button class="btn secondary" data-ord-view="${o.id}">Скрин</button>` : ''}
+        ${o.status==='pending' ? `<button class="btn" data-ord-approve="${o.id}">Выполнить</button><button class="btn secondary" data-ord-reject="${o.id}">Отклонить</button>` : ''}
+      </td>`;
+    tbody.appendChild(tr);
+  });
+  $$('[data-ord-view]', tbody).forEach(b=>b.addEventListener('click', ()=>{ const id=b.dataset.ordView; const o = state.orders.find(x=>x.id===id); if(!o) return alert('Не найдено'); openImageModal(o.screenshot); }));
+  $$('[data-ord-approve]', tbody).forEach(b=>b.addEventListener('click', ()=>{ const id=b.dataset.ordApprove; const o = state.orders.find(x=>x.id===id); if(!o||o.status!=='pending') return; o.status='approved'; saveAll(); alert('Заказ отмечен как выполненный'); renderAdminOrders(); renderCabinet(); }));
+  $$('[data-ord-reject]', tbody).forEach(b=>b.addEventListener('click', ()=>{ const id=b.dataset.ordReject; const o = state.orders.find(x=>x.id===id); if(!o||o.status!=='pending') return; o.status='rejected'; saveAll(); alert('Заказ отклонён'); renderAdminOrders(); renderCabinet(); }));
+}
+
+/* admin chats */
+function renderAdminChats(){
+  const el = $('#adminChatList'); el.innerHTML = '';
+  Object.entries(state.chats).forEach(([email,msgs])=>{
+    const card = document.createElement('div'); card.className='card'; card.style.margin='6px 0';
+    card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center">
+      <div><b>${email}</b> <span class="small">(${msgs.length})</span></div>
+      <div><button class="btn secondary" data-open-chat="${email}">Открыть</button></div>
+    </div>`;
+    el.appendChild(card);
+  });
+  $$('[data-open-chat]', el).forEach(b=>b.addEventListener('click', ()=> openAdminChat(b.dataset.openChat)));
+}
+let adminChatCurrent = null;
+function openAdminChat(email){
+  if(!requireAdmin()) return;
+  adminChatCurrent = email;
+  $('#adminChatBox').style.display = 'block';
+  $('#adminChatTitle').textContent = 'Чат с ' + email;
+  renderAdminChatMessages();
+}
+function renderAdminChatMessages(){
+  const el = $('#adminChatMessages'); el.innerHTML = '';
+  const msgs = state.chats[adminChatCurrent] || [];
+  msgs.forEach(m=>{ const isUser = m.sender === 'user'; const row = document.createElement('div'); row.className = 'msg ' + (isUser?'user':''); row.innerHTML = isUser ? `<div class="bubble">${m.text}</div><div class="avatar">U</div>` : `<div class="avatar">S<span class="check">✓</span></div><div class="bubble">${m.text}</div>`; el.appendChild(row); });
+  el.scrollTop = el.scrollHeight;
+}
+$('#adminSend').addEventListener('click', ()=>{
+  const txt = $('#adminChatInput').value.trim(); if(!txt || !adminChatCurrent) return;
+  if(!state.chats[adminChatCurrent]) state.chats[adminChatCurrent] = [];
+  state.chats[adminChatCurrent].push({sender:'support', text:txt, time: now()});
+  $('#adminChatInput').value = '';
+  saveAll(); renderAdminChatMessages(); if(adminChatCurrent === currentEmail()) renderChat();
+});
+
+/* ====== Misc admin controls ====== */
+$('#saveCourse').addEventListener('click', ()=>{ const v=parseInt($('#courseInput').value||'0'); if(v>0){ state.course=v; saveAll(); $('#courseCurrent').textContent=v; setRobux(state.cart.robux); alert('Курс сохранён'); } });
+$('#addPreset').addEventListener('click', ()=>{ const v = parseInt($('#newPreset').value||'0'); if(v>0){ state.presets.push(v); saveAll(); renderPresets(); renderAdminAll(); $('#newPreset').value=''; }});
+$('#saveSBP').addEventListener('click', ()=>{ state.sbp.rcv = $('#sbpName').value || state.sbp.rcv; state.sbp.acc = $('#sbpAcc').value || state.sbp.acc; state.sbp.com = $('#sbpCom').value || state.sbp.com; saveAll(); alert('Реквизиты СБП сохранены'); });
+
+/* ====== Image modal ====== */
+const imgModal = $('#imgModal'), imgModalImg = $('#imgModalImg'), imgClose = $('#imgClose');
+function openImageModal(src){ if(!src){ alert('Нет изображения'); return; } imgModalImg.src = src; imgModal.classList.add('open'); }
+imgClose.addEventListener('click', ()=> imgModal.classList.remove('open'));
+imgModal.addEventListener('click', (e)=> { if(e.target === imgModal) imgModal.classList.remove('open'); });
+
+/* ====== Utilities ====== */
+function fileToDataURL(file){ return new Promise((res,rej)=>{ const fr = new FileReader(); fr.onload = ()=>res(fr.result); fr.onerror=rej; fr.readAsDataURL(file); }); }
+
+/* ====== Bottom nav sync ====== */
+$$('.bnav').forEach(b=> b.addEventListener('click', ()=> go(b.dataset.go)));
+
+/* ====== Admin tab click render ====== */
+document.querySelector('[data-go="admin"]').addEventListener('click', ()=> { setTimeout(()=>{ if(requireAdmin()) renderAdminAll(); else alert('Войдите как админ: admin@players.app / admin123'); }, 0); });
+
+/* ====== Topup quick to modal ====== */
+$('#topupBtn').addEventListener('click', ()=> {
+  if(!state.currentUser){ openAuth(); return; }
+  if(!state.ui.selectedTopupMethod) state.ui.selectedTopupMethod = state.methods.find(m=>m.enabled && m.key!=='balance')?.key || 'sbp';
+  $('#topupMethodName').textContent = state.methods.find(x=>x.key===state.ui.selectedTopupMethod)?.name || 'Метод';
+  $('#topupSBPBlock').style.display = state.ui.selectedTopupMethod === 'sbp' ? 'block' : 'none';
+  $('#topup_sbp_rcv').value = state.sbp.rcv; $('#topup_sbp_acc').value = state.sbp.acc; $('#topup_sbp_com').value = state.sbp.com;
+  $('#topupAmount').value = $('#topupAmountInput').value || '';
+  topupPreview.innerHTML = ''; topupScreenshot.value = ''; topupPreviewData = null;
+  topupModal.classList.add('open');
+});
+
+/* ====== Init ====== */
+function init(){
+  if(!state.ui.selectedBuyMethod) state.ui.selectedBuyMethod = state.methods.find(m=>m.enabled)?.key || 'sbp';
+  if(!state.ui.selectedTopupMethod) state.ui.selectedTopupMethod = state.methods.find(m=>m.enabled && m.key!=='balance')?.key || 'sbp';
+  $('#courseCurrent').textContent = state.course;
+  renderPresets(); renderMethodsBuy(); renderMethodsTopup(); renderReviews(); renderCabinet(); renderChat();
+  if(state.currentUser) $('#openAuth').textContent = 'Аккаунт';
+}
+init();
+
+/* persist on unload */
+window.addEventListener('beforeunload', ()=> saveAll());
+</script>
+</body>
+</html>
